@@ -1,24 +1,103 @@
-<!-- Index page -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home Page</title>
-    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            height: 100%;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .navbar-iframe, .footer-iframe {
+            width: 100%;
+            border: none;
+        }
+
+        .navbar-iframe { height: 90px; }
+        .footer-iframe { height: 200px; }
+
+        .main-content {
+            flex: 1;
+            padding: 4rem 2rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .main-content h1 {
+            font-size: 3.5rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .main-content p {
+            font-size: 1.3rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        #dashboard-section {
+            margin-top: 2rem;
+        }
+    </style>
 </head>
+
 <body>
-    <!-- Include the navigation bar -->
-    {% include 'navbar.html' %}
+    <div class="page-container">
 
-    <main class="main-content">
-        <h1>Welcome to MyWebsite</h1>
-        <p>This is the home page of MyWebsite. Explore our services and learn more about us!</p>
-    </main>
+        <!-- Load Navbar -->
+        <iframe src="navbar.html" class="navbar-iframe"></iframe>
 
-    <footer class="footer">
-        <p>&copy; 2025 MyWebsite. All rights reserved.</p>
-    </footer>
-</nav>
+        <main class="main-content">
+            <h1>Welcome to MyWebsite</h1>
+            <p>Click below to view Dashboard</p>
+
+            <a href="#" class="cta-button" onclick="showDashboard()">View Dashboard</a>
+
+            <div id="dashboard-section" style="display:none;">
+                <iframe src="dashboard.html" class="dashboard-iframe" frameborder="0" 
+                        style="width:100%; height:800px;"></iframe>
+            </div>
+        </main>
+
+        <!-- Load Footer -->
+        <iframe src="footer.html" class="footer-iframe"></iframe>
+    </div>
+
+    <script>
+        function showDashboard() {
+            document.querySelector('.main-content h1').style.display = 'none';
+            document.querySelector('.main-content p').style.display = 'none';
+            document.querySelector('.cta-button').style.display = 'none';
+            document.getElementById('dashboard-section').style.display = 'block';
+        }
+    </script>
+
 </body>
 </html>
